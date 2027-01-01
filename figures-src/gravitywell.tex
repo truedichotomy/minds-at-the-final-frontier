@@ -38,7 +38,7 @@
 \node[font=\scriptsize\bfseries, color=warnred, anchor=south west] at (axis cs:132,0.05)
   {escape energy \ $\varepsilon = 0$};
 \node[font=\scriptsize\bfseries, color=warnred, anchor=north east, align=right] at (axis cs:998,-0.06)
-  {THE POINT OF NO RETURN};
+  {RECALL NO LONGER POSSIBLE};
 
 % --- cislunar shakedown: bound level (eps < 0); meets the well at its turning point (x = 766)
 \draw[spaceblue, very thick] (axis cs:250,-0.519) -- (axis cs:766,-0.519);
@@ -51,17 +51,17 @@
 \draw[-{Stealth}, spaceblue, semithick] (axis cs:745,-0.55) .. controls (axis cs:610,-0.655) and (axis cs:440,-0.655) .. (axis cs:320,-0.55);
 \node[font=\tiny\itshape, color=spaceblue, anchor=north] at (axis cs:533,-0.66) {always swings back};
 
-% --- trans-lunar injection: lift the energy level across epsilon = 0
+% --- Earth departure: lift the energy level across epsilon = 0
 \draw[-{Stealth}, accentgold!88!black, line width=1.5pt] (axis cs:470,-0.5) -- (axis cs:470,0.34);
 \node[font=\scriptsize, color=accentgold!62!black, anchor=south, align=center] at (axis cs:470,0.42)
-  {trans-lunar injection\\burn $\Delta v$};
+  {Earth-departure\\burn $\Delta v$};
 
-% --- post-injection: unbound level (eps > 0), escapes to the right forever
+% --- after departure: unbound from Earth (eps > 0)
 \draw[earthgreen!78!black, very thick] (axis cs:470,0.27) -- (axis cs:980,0.27);
 \draw[-{Stealth}, earthgreen!78!black, very thick] (axis cs:980,0.27) -- (axis cs:1000,0.27);
 \node[circle, fill=earthgreen!78!black, inner sep=1.7pt] at (axis cs:470,0.27) {};
 \node[font=\scriptsize, color=earthgreen!55!black, anchor=south east, align=right] at (axis cs:978,0.31)
-  {escape trajectory $\to$ Europa / Jupiter\\(never returns)};
+  {escape from Earth $\to$ heliocentric\\transfer to Jupiter};
 \end{axis}
 \end{tikzpicture}
 \end{document}

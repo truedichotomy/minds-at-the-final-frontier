@@ -1,0 +1,37 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes.geometric, backgrounds, fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\definecolor{deepblue}{RGB}{10, 40, 90}
+\definecolor{spaceblue}{RGB}{30, 80, 160}
+\definecolor{lightgray}{RGB}{245, 245, 248}
+\definecolor{accentgold}{RGB}{180, 140, 40}
+\definecolor{earthgreen}{RGB}{40, 120, 80}
+\definecolor{warnred}{RGB}{170, 40, 40}
+\begin{document}
+% Endurance T = E/(P0 + delta*Pc), E = 8000 Wh, P0 = 8000/4392 = 1.8215 W,
+% delta = h/24 with h the hours of model run time per day; result in days.
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.6cm, height=7.6cm,
+  xlabel={model run time (hours per day)}, ylabel={endurance (days)},
+  xmin=0, xmax=6, ymin=0, ymax=200,
+  axis lines=left, grid=major, grid style={lightgray!60!white},
+  tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  clip=false
+]
+\addplot[earthgreen, very thick, domain=0:6, samples=100] {8000/24/(1.8215+15*x/24)};
+\addplot[spaceblue, very thick, domain=0:6, samples=100] {8000/24/(1.8215+25*x/24)};
+\addplot[warnred, very thick, domain=0:6, samples=100] {8000/24/(1.8215+60*x/24)};
+\node[font=\scriptsize, color=earthgreen, anchor=west] at (axis cs:6.05,59.8) {15 W};
+\node[font=\scriptsize, color=spaceblue, anchor=west] at (axis cs:6.05,41.3) {25 W};
+\node[font=\scriptsize, color=warnred, anchor=west] at (axis cs:6.05,19.9) {60 W};
+\node[circle, fill=spaceblue, inner sep=1.7pt] at (axis cs:1,116.4) {};
+\draw[spaceblue, thin] (axis cs:1,116.4) -- (axis cs:1.75,151);
+\node[font=\scriptsize, color=spaceblue, anchor=west] at (axis cs:1.75,152) {25 W for 1 h per day: 116 days};
+\node[font=\scriptsize, color=black!70, anchor=west] at (axis cs:0.12,189) {no onboard model: 183 days};
+\end{axis}
+\end{tikzpicture}
+\end{document}
